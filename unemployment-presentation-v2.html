@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unemployment in 100 Years</title>
+
+<!-- Fonts: Archivo (display) + Nunito (body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ===========================================
+   THEME — Swiss Modern
+   =========================================== */
+:root {
+    --bg: #ffffff;
+    --ink: #0b0b0b;
+    --muted: #5f5f5f;
+    --faint: #b9b9b9;
+    --line: rgba(0,0,0,0.16);
+    --accent: #ff3300;
+    --accent-soft: #ffe3da;
+    --grey: #cfcfcf;
+    --grid: rgba(0, 0, 0, 0.05);
+
+    --font-display: 'Archivo', sans-serif;
+    --font-body: 'Nunito', sans-serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ===========================================
+   VIEWPORT FITTING: MANDATORY BASE STYLES
+   (full contents of viewport-base.css)
+   =========================================== */
+html, body { height: 100%; overflow-x: hidden; }
+html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+.slide { width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; scroll-snap-align: start; display: flex; flex-direction: column; position: relative; }
+.slide-content { flex: 1; display: flex; flex-direction: column; justify-content: center; max-height: 100%; overflow: hidden; padding: var(--slide-padding); }
+:root {
+    --title-size: clamp(1.5rem, 5vw, 4rem);
+    --h2-size: clamp(1.25rem, 3.5vw, 2.5rem);
+    --h3-size: clamp(1rem, 2.5vw, 1.75rem);
+    --body-size: clamp(0.75rem, 1.5vw, 1.125rem);
+    --small-size: clamp(0.65rem, 1vw, 0.875rem);
+    --slide-padding: clamp(1rem, 4vw, 4rem);
+    --content-gap: clamp(0.5rem, 2vw, 2rem);
+    --element-gap: clamp(0.25rem, 1vw, 1rem);
+}
+.card, .container, .content-box { max-width: min(90vw, 1000px); max-height: min(80vh, 700px); }
+.feature-list, .bullet-list { gap: clamp(0.4rem, 1vh, 1rem); }
+.feature-list li, .bullet-list li { font-size: var(--body-size); line-height: 1.4; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: clamp(0.5rem, 1.5vw, 1rem); }
+img, .image-container { max-width: 100%; max-height: min(50vh, 400px); object-fit: contain; }
+@media (max-height: 700px) {
+    :root { --slide-padding: clamp(0.75rem, 3vw, 2rem); --content-gap: clamp(0.4rem, 1.5vw, 1rem); --title-size: clamp(1.25rem, 4.5vw, 2.5rem); --h2-size: clamp(1rem, 3vw, 1.75rem); }
+}
+@media (max-height: 600px) {
+    :root { --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem); --content-gap: clamp(0.3rem, 1vw, 0.75rem); --title-size: clamp(1.1rem, 4vw, 2rem); --body-size: clamp(0.7rem, 1.2vw, 0.95rem); }
+    .nav-dots, .keyboard-hint, .decorative { display: none; }
+}
+@media (max-height: 500px) {
+    :root { --slide-padding: clamp(0.4rem, 2vw, 1rem); --title-size: clamp(1rem, 3.5vw, 1.5rem); --h2-size: clamp(0.9rem, 2.5vw, 1.25rem); --body-size: clamp(0.65rem, 1vw, 0.85rem); }
+}
+@media (max-width: 600px) {
+    :root { --title-size: clamp(1.25rem, 7vw, 2.5rem); }
+    .grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+    html { scroll-behavior: auto; }
+}
+
+/* ===========================================
+   DECK TOKENS (scale with width AND height)
+   =========================================== */
+:root {
+    --t-body: clamp(0.74rem, min(1.15vw, 2vh), 1.08rem);
+    --t-small: clamp(0.64rem, min(0.92vw, 1.6vh), 0.9rem);
+    --t-label: clamp(0.58rem, min(0.82vw, 1.4vh), 0.8rem);
+    --t-h2: clamp(1.25rem, min(3vw, 5.4vh), 3rem);
+    --t-big: clamp(1.6rem, min(4.2vw, 7.5vh), 4.4rem);
+    --t-huge: clamp(2.6rem, min(8vw, 14vh), 8.5rem);
+    --gap: clamp(0.6rem, min(2vw, 3vh), 2.2rem);
+}
+
+/* ===========================================
+   BASE LOOK
+   =========================================== */
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+.slide { background-color: var(--bg); background-image: linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: calc(100% / 12) 100%; }
+.topbar {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    padding: clamp(0.7rem, 2.2vh, 1.5rem) var(--slide-padding) 0;
+    font-family: var(--font-display); font-weight: 600; font-size: var(--t-label);
+    letter-spacing: 0.12em; text-transform: uppercase; flex-shrink: 0;
+}
+.topbar .sec { color: var(--accent); }
+.slide-content { gap: var(--gap); }
+
+/* Headline block: kicker + action title */
+.kicker { font-family: var(--font-display); font-weight: 800; font-size: var(--t-label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: clamp(0.3rem, 1vh, 0.7rem); }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+h2 { font-weight: 900; font-size: var(--t-h2); line-height: 1; text-transform: uppercase; max-width: 30ch; }
+h2 .r, h1 .r, .r { color: var(--accent); }
+p { font-size: var(--t-body); line-height: 1.45; }
+.muted { color: var(--muted); }
+.small { font-size: var(--t-small); line-height: 1.4; }
+.src { font-size: var(--t-label); color: var(--muted); line-height: 1.35; }
+.src::before { content: "■ "; color: var(--accent); }
+.body { flex: 0 1 auto; min-height: 0; }
+.rule-top { border-top: 4px solid var(--ink); padding-top: clamp(0.5rem, 1.4vh, 1rem); }
+.big { font-family: var(--font-display); font-weight: 900; font-size: var(--t-big); line-height: 0.95; letter-spacing: -0.03em; }
+.huge { font-family: var(--font-display); font-weight: 900; font-size: var(--t-huge); line-height: 0.85; letter-spacing: -0.05em; }
+.lab { font-family: var(--font-display); font-weight: 800; font-size: var(--t-small); text-transform: uppercase; letter-spacing: 0.04em; }
+b, strong { font-weight: 800; }
+
+/* ===========================================
+   COMPONENT · Horizontal bars
+   <div class="hb"><span class="lab">..</span><span class="track"><i style="--v:40%"><em>4%</em></i></span></div>
+   =========================================== */
+.hbars { display: flex; flex-direction: column; gap: clamp(0.35rem, 1.2vh, 0.8rem); }
+.hb { display: grid; grid-template-columns: var(--labw, 8.5rem) 1fr; align-items: center; gap: 0.8rem; }
+.hb .lab { text-align: right; font-size: var(--t-small); text-transform: none; letter-spacing: 0; font-weight: 600; font-family: var(--font-body); }
+.hb .track { position: relative; height: clamp(18px, 4.2vh, 38px); }
+.hb i {
+    position: absolute; left: 0; top: 0; bottom: 0; width: var(--v);
+    background: var(--ink); transform-origin: left; transform: scaleX(0);
+    transition: transform 1.1s var(--ease);
+}
+.hb i.hot { background: var(--accent); }
+.hb i.ghost { background: var(--grey); }
+.hb i em {
+    position: absolute; left: calc(100% + 0.5rem); top: 50%; transform: translateY(-50%);
+    font-style: normal; font-family: var(--font-display); font-weight: 900; font-size: var(--t-body); white-space: nowrap;
+}
+.slide.visible .hb i { transform: scaleX(1); }
+.slide.visible .hbars .hb:nth-child(2) i { transition-delay: .12s; }
+.slide.visible .hbars .hb:nth-child(3) i { transition-delay: .24s; }
+.slide.visible .hbars .hb:nth-child(4) i { transition-delay: .36s; }
+.hbars.lab-left .hb { --labw: 0; grid-template-columns: 1fr; gap: .25rem; }
+.hbars.lab-left .hb .lab { text-align: left; }
+.avg-line { position: absolute; top: -6px; bottom: -6px; border-left: 2px dashed var(--ink); }
+
+/* ===========================================
+   COMPONENT · Vertical bars (slide 3)
+   =========================================== */
+.vgroup { display: flex; flex-direction: column; }
+.vbars { display: flex; align-items: flex-end; gap: clamp(0.5rem, 1.5vw, 1.4rem); height: clamp(120px, 34vh, 330px); border-bottom: 3px solid var(--ink); }
+.vb { flex: 1; height: var(--v); background: var(--ink); position: relative; transform-origin: bottom; transform: scaleY(0); transition: transform 1.1s var(--ease); min-width: 0; }
+.vb.hot { background: var(--accent); }
+.vb.ghost { background: var(--grey); }
+.vb em { position: absolute; bottom: calc(100% + 0.3rem); left: 0; right: 0; text-align: center; font-style: normal; font-family: var(--font-display); font-weight: 900; font-size: var(--t-big); line-height: 1; }
+.slide.visible .vb { transform: scaleY(1); }
+.slide.visible .vb:nth-child(2) { transition-delay: .25s; }
+.slide.visible .vb:nth-child(3) { transition-delay: .5s; }
+.vlabels { display: flex; gap: clamp(0.5rem, 1.5vw, 1.4rem); margin-top: 0.4rem; }
+.vlabels span { flex: 1; text-align: center; font-family: var(--font-display); font-weight: 800; font-size: var(--t-small); }
+
+/* ===========================================
+   COMPONENT · Flow chain (boxes + arrows)
+   =========================================== */
+.flow { display: flex; align-items: stretch; gap: 0; }
+.flow .node {
+    flex: 1; min-width: 0; border: 2px solid var(--ink); background: #fff;
+    padding: clamp(0.45rem, 1.4vh, 0.9rem) clamp(0.45rem, 0.9vw, 0.9rem);
+    display: flex; flex-direction: column; justify-content: center; gap: .2rem;
+}
+.flow .node .lab { font-size: var(--t-small); line-height: 1.1; }
+.flow .node .small { color: var(--muted); }
+.flow .node.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+.flow .node.hot .small { color: #fff; }
+.flow .node.dark { background: var(--ink); color: #fff; }
+.flow .node.dark .small { color: #ddd; }
+.flow .arr { flex: 0 0 auto; display: flex; align-items: center; padding: 0 clamp(0.2rem, 0.5vw, 0.5rem); font-family: var(--font-display); font-weight: 900; font-size: var(--t-body); color: var(--accent); }
+
+/* ===========================================
+   COMPONENT · Cards, columns, splits
+   =========================================== */
+.cols { display: grid; gap: var(--gap); }
+.cols.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cols.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cols.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.card-s { border-top: 4px solid var(--ink); padding-top: clamp(0.5rem, 1.4vh, 1rem); display: flex; flex-direction: column; gap: clamp(0.3rem, 1vh, 0.6rem); }
+.card-s.hot { border-color: var(--accent); }
+.card-s .ttl { font-family: var(--font-display); font-weight: 900; font-size: clamp(1rem, min(2vw, 3.4vh), 2rem); line-height: 1; text-transform: uppercase; letter-spacing: -0.01em; }
+.step { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: baseline; font-size: var(--t-body); line-height: 1.35; }
+.step .k { font-family: var(--font-display); font-weight: 800; font-size: var(--t-label); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); min-width: 4.8em; }
+.band { background: var(--ink); color: #fff; padding: clamp(0.6rem, 1.8vh, 1.2rem) clamp(0.8rem, 2vw, 1.6rem); display: flex; align-items: center; gap: clamp(0.8rem, 2vw, 2rem); }
+.band.hot { background: var(--accent); }
+.band .big { color: var(--accent); flex-shrink: 0; }
+.band.hot .big { color: #fff; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 4px solid var(--ink); }
+.split > div { padding: clamp(0.6rem, 2vh, 1.4rem) clamp(0.8rem, 2vw, 2rem) 0; display: flex; flex-direction: column; gap: clamp(0.35rem, 1.1vh, 0.8rem); }
+.split > div + div { border-left: 1px solid var(--line); }
+.chip { display: inline-block; font-family: var(--font-display); font-weight: 800; font-size: var(--t-label); text-transform: uppercase; letter-spacing: .08em; padding: .35em .7em; border: 2px solid var(--ink); }
+.chip.hot { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chip.dark { background: var(--ink); color: #fff; }
+
+/* Policy-tool tags (Part 3 legend) */
+.tag { display: inline-flex; align-items: center; gap: .4em; font-family: var(--font-display); font-weight: 800; font-size: var(--t-label); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.tag::before { content: ""; width: .9em; height: .9em; flex-shrink: 0; }
+.tag.jobs::before { background: var(--accent); }
+.tag.income::before { background: var(--ink); border-radius: 50%; }
+.tag.retrain::before { border: 2px solid var(--accent); }
+.tag.prevent::before { background: var(--grey); transform: rotate(45deg); }
+.tag.macro::before { border: 2px solid var(--ink); border-radius: 50%; }
+
+/* ===========================================
+   COMPONENT · 100% stacked bars (slide 13/14)
+   =========================================== */
+.stack-row { display: grid; grid-template-columns: var(--labw, 10rem) 1fr; gap: .8rem; align-items: center; }
+.stack-row .lab { text-align: right; text-transform: none; letter-spacing: 0; }
+.stack { display: flex; height: clamp(30px, 7vh, 62px); }
+.stack > span { flex: 0 0 var(--v); display: flex; align-items: center; padding: 0 .6rem; font-family: var(--font-display); font-weight: 900; font-size: var(--t-body); overflow: hidden; white-space: nowrap; transform-origin: left; transform: scaleX(0); transition: transform 1.1s var(--ease); }
+.stack .a { background: var(--accent); color: #fff; }
+.stack .b { background: var(--grey); color: var(--ink); }
+.slide.visible .stack > span { transform: scaleX(1); }
+.slide.visible .stack > span.b { transition-delay: .2s; }
+
+/* ===========================================
+   COMPONENT · Timeline (slide 18)
+   =========================================== */
+.tl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; }
+.tl::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--t-big) * 1.1 + 0.9rem); height: 4px; background: var(--ink); }
+.tl .ev { padding-right: clamp(0.5rem, 1.4vw, 1.4rem); display: flex; flex-direction: column; gap: clamp(0.3rem, 1vh, 0.6rem); position: relative; }
+.tl .yr { font-family: var(--font-display); font-weight: 900; font-size: var(--t-big); line-height: 1.1; color: var(--ink); }
+.tl .dot { width: clamp(14px, 1.6vw, 20px); height: clamp(14px, 1.6vw, 20px); background: var(--accent); border: 4px solid #fff; outline: 2px solid var(--ink); margin: .25rem 0 .3rem; position: relative; z-index: 1; }
+.tl .name { font-family: var(--font-display); font-weight: 800; font-size: var(--t-body); line-height: 1.15; }
+.tl .desc { font-size: var(--t-small); color: var(--muted); line-height: 1.4; }
+
+/* ===========================================
+   SLIDE-SPECIFIC LAYOUTS
+   =========================================== */
+/* 1 · Title */
+.title-slide .slide-content { justify-content: flex-end; }
+.century { width: 100%; }
+.century svg { width: 100%; height: auto; max-height: 42vh; display: block; overflow: visible; }
+.century text { font-family: var(--font-body); fill: var(--muted); }
+.century .pk { font-family: var(--font-display); font-weight: 800; fill: var(--ink); }
+.century .ln { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+.title-slide h1 { font-weight: 900; font-size: clamp(2.2rem, min(7.2vw, 13vh), 7.5rem); line-height: 0.88; letter-spacing: -0.045em; text-transform: uppercase; border-top: 4px solid var(--ink); padding-top: clamp(0.5rem, 1.6vh, 1.2rem); }
+.title-meta { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--font-display); font-weight: 600; font-size: var(--t-small); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+
+/* 2 · Agenda — three questions */
+.q3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: 4px solid var(--ink); }
+.q3 > div { padding: clamp(0.8rem, 2.4vh, 1.8rem) clamp(0.8rem, 1.8vw, 1.8rem) 0 0; display: flex; flex-direction: column; gap: clamp(0.4rem, 1.4vh, 1rem); }
+.q3 > div + div { padding-left: clamp(0.8rem, 1.8vw, 1.8rem); border-left: 1px solid var(--line); }
+.q3 .n { font-family: var(--font-display); font-weight: 800; font-size: var(--t-small); color: var(--accent); }
+.q3 .w { font-family: var(--font-display); font-weight: 900; font-size: clamp(2.4rem, min(7vw, 12vh), 7rem); line-height: .85; letter-spacing: -0.05em; }
+.q3 > div:nth-child(2) .w { color: var(--accent); }
+.q3 p { font-size: clamp(0.85rem, min(1.5vw, 2.6vh), 1.4rem); font-weight: 600; line-height: 1.3; max-width: 18ch; }
+
+/* 7 · mini sketches */
+.sketch { width: 100%; height: clamp(70px, 20vh, 190px); display: block; }
+.sketch .ax { stroke: var(--ink); stroke-width: 2; }
+.sketch .ln { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 1.8s var(--ease) .4s; }
+.slide.visible .sketch .ln { stroke-dashoffset: 0; }
+.sketch .pre { fill: none; stroke: var(--grey); stroke-width: 2; stroke-dasharray: 5 5; }
+.sketch text { font-family: var(--font-display); font-weight: 800; font-size: 11px; fill: var(--muted); text-transform: uppercase; }
+
+/* 17 · proportional squares */
+.squares { display: flex; align-items: flex-end; gap: clamp(0.8rem, 2vw, 2rem); --s: min(36vh, 22vw); }
+.sq { background: var(--accent); color: #fff; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(0.4rem, 1vw, 0.9rem); transform-origin: bottom left; transform: scale(0); transition: transform 1s var(--ease); }
+.sq.wpa { width: var(--s); height: var(--s); }
+.sq.ccc { width: calc(var(--s) * 0.594); height: calc(var(--s) * 0.594); background: var(--ink); }
+.slide.visible .sq { transform: scale(1); }
+.slide.visible .sq.wpa { transition-delay: .25s; }
+.sq .big { color: #fff; }
+.sq .small { opacity: .9; }
+
+
+/* 16 · policy toolkit tiles */
+.tools { display: grid; grid-template-columns: minmax(0,.85fr) auto repeat(3, minmax(0,1fr)); gap: clamp(.5rem, 1.4vw, 1.2rem); align-items: stretch; }
+.tools .before { border: 2px dashed var(--ink); padding: clamp(.6rem, 1.6vh, 1rem); display: flex; flex-direction: column; justify-content: center; gap: .4rem; }
+.tools .arr { align-self: center; font-family: var(--font-display); font-weight: 900; font-size: var(--t-big); color: var(--accent); }
+.tools .tool { border-top: 4px solid var(--ink); padding-top: clamp(.6rem, 1.8vh, 1.2rem); display: flex; flex-direction: column; gap: clamp(.4rem, 1.3vh, .9rem); }
+.tools .ttl { font-family: var(--font-display); font-weight: 900; font-size: clamp(1.1rem, min(2.4vw, 4.2vh), 2.4rem); line-height: .95; text-transform: uppercase; letter-spacing: -.02em; }
+.glyph { width: clamp(48px, min(7vw, 12vh), 120px); height: clamp(48px, min(7vw, 12vh), 120px); }
+.glyph.jobs { background: var(--accent); }
+.glyph.income { background: var(--ink); border-radius: 50%; }
+.glyph.retrain { border: clamp(5px, .7vw, 9px) solid var(--accent); }
+@media (max-width: 820px) { .tools { grid-template-columns: 1fr; } .tools .arr { transform: rotate(90deg); justify-self: center; } }
+
+
+/* Era header: the period is the hero of each era slide */
+.era { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: clamp(.6rem, 1.4vw, 1.2rem); margin-bottom: clamp(.25rem, .8vh, .6rem); }
+.era .yrs { font-family: var(--font-display); font-weight: 900; font-size: clamp(1.8rem, min(5vw, 8.5vh), 5.2rem); line-height: .9; letter-spacing: -0.04em; color: var(--accent); }
+.era .kicker { margin-bottom: 0; color: var(--ink); }
+
+/* Takeaways (inverted) */
+.takeaway { background-color: var(--ink); background-image: linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px); color: #fff; }
+.takeaway .topbar { color: #fff; }
+.takeaway .tk { display: inline-block; align-self: flex-start; background: var(--accent); color: #fff; font-family: var(--font-display); font-weight: 900; font-size: var(--t-small); letter-spacing: .12em; text-transform: uppercase; padding: .45em .9em; }
+.takeaway .statement { font-family: var(--font-display); font-weight: 900; font-size: clamp(2rem, min(5.6vw, 10vh), 6rem); line-height: .95; letter-spacing: -0.035em; text-transform: uppercase; }
+.takeaway .statement .r { color: var(--accent); }
+.takeaway p { color: #cfcfcf; max-width: 70ch; font-size: clamp(0.82rem, min(1.35vw, 2.3vh), 1.25rem); }
+.takeaway .src { color: #9a9a9a; }
+.tk-strip { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); border-top: 2px solid #fff; }
+.tk-strip > div { padding: clamp(0.4rem, 1.2vh, 0.8rem) clamp(0.4rem, 1vw, 1rem) 0 0; }
+.tk-strip .y { font-family: var(--font-display); font-weight: 900; font-size: clamp(1rem, min(2vw, 3.4vh), 1.9rem); color: var(--accent); line-height: 1; }
+.tk-strip .w { font-size: var(--t-small); color: #ddd; margin-top: .25rem; line-height: 1.3; }
+.evo { display: flex; align-items: stretch; }
+.evo > div { flex: 1; border: 2px solid #fff; padding: clamp(0.5rem, 1.5vh, 1rem); display: flex; flex-direction: column; gap: .35rem; }
+.evo > div .lab { font-size: clamp(0.75rem, min(1.35vw, 2.3vh), 1.25rem); }
+.evo > div .small { color: #bbb; }
+.evo > div.on { background: var(--accent); border-color: var(--accent); }
+.evo > div.on .small { color: #fff; }
+.evo .arr { flex: 0 0 auto; align-self: center; padding: 0 .5rem; color: var(--accent); font-family: var(--font-display); font-weight: 900; font-size: var(--t-body); }
+
+/* ===========================================
+   ANIMATIONS — fade/slide in when .visible
+   =========================================== */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.slide.visible .reveal { opacity: 1; transform: none; }
+.d1 { transition-delay: .05s !important; } .d2 { transition-delay: .15s !important; } .d3 { transition-delay: .28s !important; }
+.d4 { transition-delay: .4s !important; } .d5 { transition-delay: .52s !important; } .d6 { transition-delay: .64s !important; } .d7 { transition-delay: .76s !important; }
+@media (prefers-reduced-motion: reduce) {
+    .reveal, .hb i, .vb, .stack > span, .sq { opacity: 1 !important; transform: none !important; }
+    .sketch .ln { stroke-dashoffset: 0 !important; }
+}
+
+/* ===========================================
+   CHROME — progress bar, nav dots, edit mode
+   =========================================== */
+.progress-bar { position: fixed; top: 0; left: 0; height: 4px; width: 0; background: var(--accent); z-index: 100; transition: width .3s ease; }
+.nav-dots { position: fixed; right: clamp(0.4rem, 1.2vw, 1rem); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: clamp(4px, 0.8vh, 8px); z-index: 100; }
+.nav-dots button { width: 8px; height: 8px; border: 1.5px solid var(--faint); background: transparent; cursor: pointer; padding: 0; transition: all .2s ease; }
+.nav-dots button.active { background: var(--accent); border-color: var(--accent); transform: scale(1.25); }
+.nav-dots button.on-dark { border-color: rgba(255,255,255,.4); }
+.edit-hotzone { position: fixed; top: 0; left: 0; width: 80px; height: 80px; z-index: 10000; cursor: pointer; }
+.edit-toggle { position: fixed; top: 14px; left: 14px; z-index: 10001; width: 42px; height: 42px; border: 2px solid var(--ink); background: #fff; font-size: 18px; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .3s ease; }
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+.edit-toggle.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.edit-banner { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10000; background: var(--ink); color: #fff; text-align: center; font-family: var(--font-display); font-size: 13px; letter-spacing: .04em; padding: 8px; transform: translateY(100%); transition: transform .3s ease; }
+.edit-banner.active { transform: none; }
+body.edit-active [contenteditable="true"] { outline: 1px dashed rgba(255,51,0,.55); outline-offset: 2px; }
+body.edit-active [contenteditable="true"]:focus { outline: 2px solid var(--accent); }
+
+/* ===========================================
+   RESPONSIVE — stack on narrow screens
+   =========================================== */
+@media (max-width: 820px) {
+    .cols.c2, .cols.c3, .cols.c4, .split, .q3 { grid-template-columns: 1fr; }
+    .split > div + div, .q3 > div + div { border-left: none; padding-left: 0; }
+    .flow { flex-direction: column; }
+    .flow .arr { transform: rotate(90deg); justify-content: center; padding: .1rem; }
+    .tl { grid-template-columns: 1fr; } .tl::before { display: none; }
+    .hide-narrow { display: none !important; }
+    .evo, .tk-strip { flex-direction: column; grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" aria-hidden="true"></div>
+<nav class="nav-dots" aria-label="Slide navigation"></nav>
+<div class="edit-hotzone" aria-hidden="true"></div>
+<button class="edit-toggle" id="editToggle" title="Edit mode (E)" aria-label="Toggle edit mode">✎</button>
+<div class="edit-banner">EDIT MODE — click any text to edit · Ctrl/⌘+S to save a copy · E or ✎ to exit</div>
+
+<main>
+
+<!-- ============ 1 · TITLE — century of unemployment as the backdrop ============ -->
+<section class="slide title-slide" data-section="">
+    <header class="topbar"><span>Labor Economics</span><span class="pg"></span></header>
+    <div class="slide-content">
+        <figure class="century reveal d1" id="century" aria-label="U.S. unemployment rate, 1929–2025"></figure>
+        <h1 class="reveal d2">Unemployment<br>in <span class="r">100</span> years</h1>
+        <div class="title-meta reveal d3"><span>Industries &amp; places · People · Policy</span><span>U.S. unemployment rate, 1929–2025 (annual, approx.)</span></div>
+    </div>
+</section>
+
+<!-- ============ 2 · AGENDA — three questions ============ -->
+<section class="slide" data-section="Agenda">
+    <header class="topbar"><span>Unemployment in 100 years</span><span class="sec"></span><span class="pg"></span></header>
+    <div class="slide-content">
+        <div class="reveal d1"><div class="kicker">Agenda</div><h2>Three questions across a century</h2></div>
+        <div class="q3">
+            <div class="reveal d2"><span class="n">01 · Industries &amp; geography</span><span class="w">Where?</span><p>Which industries and places does unemployment hit?</p></div>
+            <div class="reveal d3"><span class="n">02 · Demographics</span><span class="w">Who?</span><p>Which workers lose their jobs, and which gaps persist?</p></div>
+            <div class="reveal d4"><span class="n">03 · Policy</span><span class="w">How?</span><p>How has the government responded?</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ======================= PART 1 ======================= -->
+
+<!-- ============ 3 · THE SHIFT — shrinking bars ============ -->
+<section class="slide" data-section="Part 1 · Where">
+    <header class="topbar"><span>Unemployment in 100 years</span><span class="sec"></span><span class="pg"></span></header>
+    <div class="slide-content">
+        <div class="reveal d1"><div class="kicker">Part 01 · The shift</div><h2>The economy moved from farms and factories <span class="r">to services</span></h2></div>
+        <div class="cols c2 body" style="align-items:end">
+            <div class="vgroup reveal d2">
+                <div class="lab" style="margin-bottom:calc(var(--t-big) + .2rem)">Farming · share of U.S. workers</div>
+                <div class="vbars"><div class="vb" style="--v:84%"><em>41%</em></div><div class="vb hot" style="--v:4.1%"><em>2%</em></div></div>
+                <div class="vlabels"><span>1900</span><span>2000</span></div>
+                <div class="src" style="margin-top:.5rem">Autor, "Why Are There Still So Many Jobs?"</div>
+            </div>
+            <div class="vgroup reveal d3">
+                <div class="lab" style="margin-bottom:calc(var(--t-big) + .2rem)">Manufacturing · share of employment</div>
+                <div class="vbars"><div class="vb" style="--v:63.5%"><em>31%</em></div><div class="vb ghost" style="--v:28.7%"><em>14%</em></div><div class="vb hot" style="--v:18.4%"><em>&lt;10%</em></div></div>
+                <div class="vlabels"><span>1960</span><span>2001</span><span>Today</span></div>
+                <div class="src" style="margin-top:.5rem">BLS</div>
+            </div>
+        </div>
+        <p class="reveal d4"><b>So what:</b> as the main industries changed, so did <b class="r">where</b> and <b class="r">who</b> unemployment hit.</p>
+    </div>
+</section>
+
+<!-- ============ 4 · 1930s — causal chain ============ -->
+<section class="slide" data-section="Part 1 · Where">
+    <header class="topbar"><span>Unemployment in 100 years</span><span class="sec"></span><span class="pg"></span></header>
+    <div class="slide-content">
+        <div class="reveal d1"><div class="era"><span class="yrs">1930s</span><span class="kicker">Farms and factories</span></div><h2>A financial collapse met <span class="r">sticky wages</span></h2></div>
+        <div class="flow reveal d2">
+            <div class="node"><span class="lab">1929 crash</span><span class="small">Stock market collapses</span></div><span class="arr">→</span>
+            <div class="node"><span class="lab">Bank failures</span><span class="small">Waves of runs wipe out savings</span></div><span class="arr">→</span>
+            <div class="node"><span class="lab">Money supply ↓</span><span class="small">Prices fall: deflation</span></div><span class="arr">→</span>
+            <div class="node dark"><span class="lab">Wages don't fall as fast</span><span class="small">Wage rigidity: real wages rise</span></div><span class="arr">→</span>
+            <div class="node hot"><span class="lab">Mass unemployment</span><span class="small">~25% at the 1933 peak</span></div>
+        </div>
+        <div class="cols c2">
+            <div class="card-s hot reveal d3">
+                <div class="ttl">Factories</div>
+                <div style="display:flex;align-items:baseline;gap:.8rem"><span class="big r">−50%</span><span class="small">industrial production, 1929–33. Durable goods hit hardest.</span></div>
+                <p class="small muted">Unemployment concentrated in factory cities like <b style="color:var(--ink)">Detroit</b> and <b style="color:var(--ink)">Pittsburgh</b>.</p>
+            </div>
+            <div class="card-s reveal d4">
+                <div class="ttl">Farms</div>
+                <div style="display:flex;align-items:baseline;gap:.8rem"><span class="big">~1 in 5</span><span class="small">workers were still in agriculture.</span></div>
+                <p class="small muted">Farm prices collapsed and the <b style="color:var(--ink)">Dust Bowl</b> pushed families off the land and west.</p>
+            </div>
+        </div>
+        <p class="src reveal d5">No state-level unemployment data exists for this period; evidence comes from the 1940 Census and narrative sources.</p>
+    </div>
+</section>
+
+<!-- ============ 5 · 1930s–70s — three regions ============ -->
+<section class="slide" data-section="Part 1 · Where">
+    <header class="topbar"><span>Unemployment in 100 years</span><span class="sec"></span><span class="pg"></span></header>
+    <div class="slide-content">
+        <div class="reveal d1"><div class="era"><span class="yrs">1930s–1970s</span></div><h2>Low unemployment nationally, but some regions <span class="r">never recovered</span></h2></div>
+        <div class="cols c3">
+            <div class="card-s reveal d2">
+                <div class="ttl">The South</div>
+                <div class="step"><span class="k">Shock</span><span>Mechanical cotton picker replaces farm labor</span></div>
+                <div class="step"><span class="k">Result</span><span>Black workers move to Northern cities: <b>the Great Migration</b></span></div>
+            </div>
+            <div class="card-s hot reveal d3">
+                <div class="ttl">Appalachia</div>
+                <div class="step"><span class="k">Shock</span><span>Coal mining mechanizes in the 1950s</span></div>
+                <div class="step"><span class="k">Result</span><span>Jobs never replaced. People <b>left the state or left the labor force</b></span></div>
+            </div>
+            <div class="card-s reveal d4">
+                <div class="ttl">New England</div>
+                <div class="step"><span class="k">Shock</span><span>Textile mills move South for cheaper labor</span></div>
+                <div class="step"><span class="k">Result</span><span>Mill towns <b>lose their main employer</b></span></div>
+            </div>
+        </div>
+        <div class="cols c2" style="align-items:stretch">
+            <div class="band hot reveal d5"><span class="big">50th/50</span><span class="small">West Virginia's rank in labor force participation, <b>every year since 1976</b></span></div>
+            <div class="band reveal d6"><span class="lab" style="color:var(--accent)">Policy</span><span class="small">These depressed regions sparked federal <b>place-based policy</b> in the early 1960s: Area Redevelopment Act, War on Poverty</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 6 · 1970s–2000s — 1982 bars + China shock ============ -->
+<section class="slide" data-section="Part 1 · Where">
+    <header class="topbar"><span>Unemployment in 100 years</span><span class="sec"></span><span class="pg"></span></header>
+    <div class="slide-content">
+        <div class="reveal d1"><div class="era"><span class="yrs">1970s–2000s</span><span class="kicker">Rust Belt &amp; China shock</span></div><h2>Where factories closed, <span class="r">unemployment stayed</span></h2></div>
+        <div class="cols c2" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center">
+            <div class="reveal d2">
+                <div class="lab rule-top" style="margin-bottom:clamp(.6rem,2vh,1.2rem)">Unemployment rate, 1982 (annual avg.)</div>
+                <div class="hbars" style="--labw:7.5rem">
+                    <div class="hb"><span class="lab">U.S. average</span><span class="track"><i style="--v:54%"><em>9.7%</em></i></span></div>
+                    <div class="hb"><span class="lab">Ohio</span><span class="track"><i class="hot" style="--v:69%"><em>12.5%</em></i></span></div>
+                    <div class="hb"><span class="lab">West Virginia</span><span class="track"><i class="hot" style="--v:77%"><em>13.9%</em></i></span></div>
+                    <div class="hb"><span class="lab">Michigan</span><span class="track"><i class="hot" style="--v:86%"><em>15.5%</em></i></span></div>
+                </div>
+                <p class="src" style="margin-top:.8rem">BLS LAUS, approximate (verify before presenting)</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:var(--gap)">
+                <div class="card-s reveal d3"><span class="chip dark" style="align-self:flex-start">1980s · Rust Belt</span><p>Steel and autos collapsed, and those jobs were <b>never fully replaced</b>.</p></div>
+                <div class="card-s hot reveal d4"><span class="chip hot" style="align-self:flex-start">2000s · China shock</span><p>Areas exposed to Chinese imports lost factory jobs, and <b>the damage persisted</b>: workers didn't move away and wages didn't adjust down.</p><span class="src">Autor, Dorn &amp; Hanson</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 7 · 2008 vs 2020 — Nevada split ============ -->
+<section class="slide" data-section="Part 1 · Where">
+    <header class="topbar"><span>Unemployment in 100 years</span><span class="sec"></span><span class="pg"></span></header>
+    <div class="slide-content">
+        <div class="reveal d1"><div class="era"><span class="yrs">2008 &amp; 2020</span><span class="kicker">Construction and services</span></div><h2>Nevada was hit hardest twice, <span class="r">for two different reasons</span></h2></div>
+        <div class="split">
+            <div class="reveal d2">
+                <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="big">2008</span><span class="chip dark">Structural</span></div>
+                <div class="lab">Construction · housing bubble bursts</div>
+                <svg class="sketch" viewBox="0 0 300 100" preserveAspectRatio="none" aria-label="Jobs drop and stay down">
+                    <line class="ax" x1="0" y1="96" x2="300" y2="96"/>
+                    <line class="pre" x1="110" y1="18" x2="300" y2="18"/>
+                    <polyline class="ln" points="0,20 100,18 140,70 300,72"/>
+                </svg>
+                <p class="small"><b>~2 million</b> construction jobs lost. Worst states: Nevada, Arizona, Florida, plus Michigan again.</p>
+                <p class="small"><b class="r">Jobs never returned.</b></p>
+            </div>
+            <div class="reveal d3">
+                <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="big r">2020</span><span class="chip hot">Cyclical</span></div>
+                <div class="lab">Leisure &amp; hospitality · COVID shutdowns</div>
+                <svg class="sketch" viewBox="0 0 300 100" preserveAspectRatio="none" aria-label="Jobs drop then recover">
+                    <line class="ax" x1="0" y1="96" x2="300" y2="96"/>
+                    <line class="pre" x1="0" y1="18" x2="300" y2="18"/>
+                    <polyline class="ln" points="0,20 100,18 125,84 175,48 300,22"/>
+                </svg>
+                <p class="small"><b>About half</b> of the industry's jobs lost in April 2020. Worst states: tourism-dependent Nevada and Hawaii.</p>
+                <p class="small"><b class="r">Jobs paused, then reopened.</b></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 8 · PART 1 TAKEAWAY ============ -->
+<section class="slide takeaway" data-section="Part 1 · Takeaway">
+    <header class="topbar"><span>Unemployment in 100 years</span><span class="sec"></span><span class="pg"></span></header>
+    <div class="slide-content">
+        <span class="tk reveal d1">Part 1 takeaway</span>
+        <div class="statement reveal d2">The industries change.<br><span class="r">The local damage persists.</span></div>
+        <p class="reveal d3">Each recession hits different industries and places. But the hit stays concentrated, and those places recover slowly because people don't move away easily.</p>
+        <p class="src reveal d4">Regional persistence: Blanchard &amp; Katz (1992); Autor et al.</p>
+    </div>
+</section>
+
+<!-- ======================= PART 2 ======================= -->
+
+<!-- ============ 9 · WHO — group gap bars ============ -->
+<section class="slide" data-section="Part 2 · Who">
+    <header class="topbar"><span>Unemployment in 100 years</span><span class="sec"></span><span class="pg"></span></header>
+    <div class="slide-content">
+        <div class="reveal d1"><div class="kicker">Part 02 · Who is unemployed</div><h2>4% is an average. <span class="r">Some groups always sit far above it.</span></h2></div>
+        <div class="reveal d2">
+            <div class="lab rule-top" style="margin-bottom:clamp(.6rem,2vh,1.2rem)">Unemployment rate, November 2026</div>
+            <div class="hbars" style="--labw:8rem">
+                <div class="hb"><span class="lab">Overall</span><span class="track"><i style="--v:26.7%"><em>4.0%</em></i></span></div>
+                <div class="hb"><span class="lab">Black workers</span><span class="track"><i class="hot" style="--v:42.7%"><em>6.4%</em></i></span></div>
+                <div class="hb"><span class="lab">Teenagers</span><span class="track"><i class="hot" style="--v:90%"><em>13.5%</em></i></span></div>
+            </div>
+            <p class="src" style="margin-top:.7rem">BLS, Nov 2026</p>
+        </div>
+        <div class="cols c2 reveal d3" style="align-items:center">
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center"><span class="lab" style="margin-right:.4rem">We track</span><span class="chip">Gender</span><span class="chip">Age</span><span class="chip">Race</span><span class="chip">Education</span></div>
+            <p><b>Question:</b> who was hit hardest in each era, and <b class="r">why do some gaps never close?</b></p>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 10 · 1930s — paired comparisons ============ -->
+<section class="slide" data-section="Part 2 · Who">
+    <header class="topbar"><span>Unemployment in 100 years</span><span class="sec"></span><span class="pg"></span></header>
+    <div class="slide-content">
+        <div class="reveal d1"><div class="era"><span class="yrs">1930s</span><span class="kicker">The Depression</span></div><h2>Young, Black, and blue-collar men <span class="r">were hit first</span></h2></div>
+        <div class="cols c3">
+            <div class="card-s reveal d2">
+                <div class="lab">Men vs. women · 1940</div>
+                <div class="hbars lab-left">
+                    <div class="hb"><span class="lab">Men</span><span class="track"><i class="hot" style="--v:41%"><em>15.4%</em></i></span></div>
+                    <div class="hb"><span class="lab">Women</span><span class="track"><i style="--v:36%"><em>13.6%</em></i></span></div>
+                </div>
+                <p class="small muted">Factory and farm jobs were men's jobs. Few women were in the labor force, so few counted as unemployed.</p>
+            </div>
+            <div class="card-s reveal d3">
+                <div class="lab">Young men · 1940</div>
+                <div class="hbars lab-left">
+                    <div class="hb"><span class="lab">Men aged 14–19</span><span class="track"><i class="hot" style="--v:80%"><em>33%</em></i></span></div>
+                    <div class="hb"><span class="lab">All men</span><span class="track"><i style="--v:37%"><em>15.4%</em></i></span></div>
+                </div>
+                <p class="small muted">One in three teenage men had no job.</p>
+            </div>
+            <div class="card-s reveal d4">
+                <div class="lab">Black vs. white · Massachusetts, 1934</div>
+                <div class="hbars lab-left">
+                    <div class="hb"><span class="lab">Black workers</span><span class="track"><i class="hot" style="--v:80%"><em>33%</em></i></span></div>
+                    <div class="hb"><span class="lab">White workers</span><span class="track"><i style="--v:46%"><em>19%</em></i></span></div>
+                </div>
+                <p class="small muted">Black workers were jobless at nearly twice the white rate.</p>
+            </div>
+        </div>
+        <div class="band reveal d5"><span class="big">3.3M+</span><span class="small">The government became the employer: the WPA employed more than 3.3 million people at its 1938 peak.</span></div>
+        <p class="src reveal d6">CRS; 1940 Census via CRS</p>
+    </div>
+</section>
+
+<!-- ============ 11 · 1940s–60s — giant drop + racial gap ============ -->
+<section class="slide" data-section="Part 2 · Who">
+    <header class="topbar"><span>Unemployment in 100 years</span><span class="sec"></span><span class="pg"></span></header>
+    <div class="slide-content">
+        <div class="reveal d1"><div class="era"><span class="yrs">1940s–1960s</span></div><h2>The war ended unemployment. <span class="r">Then a racial gap opened.</span></h2></div>
+        <div class="split">
+            <div class="reveal d2">
+                <div class="lab">WWII · unemployment rate</div>
+                <div style="display:flex;align-items:center;gap:clamp(.4rem,1.2vw,1rem)">
+                    <div><span class="huge" style="color:var(--grey);font-size:clamp(2rem,min(5.6vw,10vh),6rem)">17.2%</span><div class="lab" style="margin-top:.3rem">1939</div></div>
+                    <span class="big r">→</span>
+                    <div><span class="huge r" style="font-size:clamp(2rem,min(5.6vw,10vh),6rem)">1.2%</span><div class="lab" style="margin-top:.3rem">1944</div></div>
+                </div>
+                <p class="small">Women filled the factories. After the war, many <b>left the labor force</b> rather than becoming unemployed.</p>
+                <span class="src">Women's Bureau, 1946</span>
+            </div>
+            <div class="reveal d3">
+                <div class="lab">Men's unemployment · 1954</div>
+                <div class="hbars" style="--labw:6.5rem">
+                    <div class="hb"><span class="lab">Non-white</span><span class="track"><i class="hot" style="--v:85%"><em>10.3%</em></i></span></div>
+                    <div class="hb"><span class="lab">White</span><span class="track"><i style="--v:39.7%"><em>4.8%</em></i></span></div>
+                </div>
+                <p class="small">Before 1940 the Black-white gap was small. It <b>widened dramatically in the 1940s–50s</b> as the Great Migration brought Black workers to Northern cities where demand for their labor was falling.</p>
+                <span class="src">Fairlie &amp; Sundstrom (1999); BLS via Brookings</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 12 · 1970s — cause → effect rows ============ -->
+<section class="slide" data-section="Part 2 · Who">
+    <header class="topbar"><span>Unemployment in 100 years</span><span class="sec"></span><span class="pg"></span></header>
+    <div class="slide-content">
+        <div class="reveal d1"><div class="era"><span class="yrs">1970s</span></div><h2>The unemployed got <span class="r">younger</span> and <span class="r">more female</span></h2></div>
+        <div style="display:flex;flex-direction:column;gap:var(--gap)">
+            <div class="flow reveal d2">
+                <div class="node dark" style="flex:.8"><span class="lab">Younger</span></div><span class="arr">→</span>
+                <div class="node"><span class="lab">Baby boomers come of age</span><span class="small">Young workers always have the highest unemployment</span></div><span class="arr">→</span>
+                <div class="node hot" style="flex:1.2"><span class="big">20%</span><span class="small">teen (16–19) unemployment, early 1976 (NBER)</span></div>
+            </div>
+            <div class="flow reveal d3">
+                <div class="node dark" style="flex:.8"><span class="lab">More female</span></div><span class="arr">→</span>
+                <div class="node"><span class="big" style="font-size:clamp(1.1rem,min(2.4vw,4vh),2.4rem)">43% → 52%</span><span class="small">women's labor force participation, 1970 → 1980 (Pew)</span></div><span class="arr">→</span>
+                <div class="node"><span class="lab">New entrants search longer</span><span class="small">Time spent looking counts as unemployment</span></div><span class="arr">→</span>
+                <div class="node hot" style="flex:1.2"><span class="big">9.2% <small style="font-size:.5em">vs</small> 7.3%</span><span class="small">women vs. men, 1975 (BLS)</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 13 · 1980s — 100% stacked bars ============ -->
+<section class="slide" data-section="Part 2 · Who">
+    <header class="topbar"><span>Unemployment in 100 years</span><span class="sec"></span><span class="pg"></span></header>
+    <div class="slide-content">
+        <div class="reveal d1"><div class="era"><span class="yrs">1980s</span><span class="kicker">The Volcker recession</span></div><h2>Rate hikes hit factory men, <span class="r">and the gender gap flipped</span></h2></div>
+        <div class="reveal d2">
+            <div class="lab rule-top" style="margin-bottom:clamp(.6rem,2vh,1.2rem)">Goods producers (manufacturing, construction, mining)</div>
+            <div style="display:flex;flex-direction:column;gap:clamp(.5rem,1.6vh,1rem)">
+                <div class="stack-row"><span class="lab">Share of jobs</span><div class="stack"><span class="a" style="--v:30%">30%</span><span class="b" style="--v:70%">Everything else</span></div></div>
+                <div class="stack-row"><span class="lab">Share of job losses</span><div class="stack"><span class="a" style="--v:90%">90% of job losses</span><span class="b" style="--v:10%"></span></div></div>
+            </div>
+            <p class="src" style="margin-top:.6rem">Federal Reserve History</p>
+        </div>
+        <div class="cols c3">
+            <div class="card-s reveal d3"><span class="big">10.8%</span><p class="small">unemployment in 1982, the highest since WWII. The Fed raised rates to fight inflation.</p></div>
+            <div class="card-s hot reveal d4"><span class="big r">21.2%</span><p class="small">Black unemployment at its 1983 peak (BLS)</p></div>
+            <div class="card-s reveal d5"><span class="big">Men &gt; Women</span><p class="small">in every recession since the early 1980s (Albanesi &amp; Şahin, 2018)</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 14 · 2008 vs 2020 — mancession / she-cession ============ -->
+<section class="slide" data-section="Part 2 · Who">
+    <header class="topbar"><span>Unemployment in 100 years</span><span class="sec"></span><span class="pg"></span></header>
+    <div class="slide-content">
+        <div class="reveal d1"><div class="era"><span class="yrs">2008 &amp; 2020</span></div><h2>Change the industry, <span class="r">change who loses their job</span></h2></div>
+        <div class="split">
+            <div class="reveal d2">
+                <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="big">2008</span><span class="chip dark">"Mancession"</span></div>
+                <p class="small">Construction and manufacturing collapsed.</p>
+                <div class="stack"><span class="a" style="--v:78%">Men 78%</span><span class="b" style="--v:22%">Women</span></div>
+                <p class="src">Share of job losses · St. Louis Fed</p>
+            </div>
+            <div class="reveal d3">
+                <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="big r">2020</span><span class="chip hot">"She-cession"</span></div>
+                <p class="small">COVID closed restaurants, hotels, and childcare.</p>
+                <div class="hbars" style="--labw:4.5rem">
+                    <div class="hb"><span class="lab">Women</span><span class="track"><i class="hot" style="--v:85%"><em>16.2%</em></i></span></div>
+                    <div class="hb"><span class="lab">Men</span><span class="track"><i style="--v:71%"><em>13.5%</em></i></span></div>
+                </div>
+                <p class="src">Unemployment rate · IWPR</p>
+            </div>
+        </div>
+        <div class="band reveal d4">
+            <span class="big">15.8% <small style="font-size:.45em;color:#fff">vs</small> 5.0%</span>
+            <span class="small">2010 unemployment: <b>no high school diploma vs. bachelor's degree</b> (BLS). Routine middle-skill jobs disappear in recessions and don't come back: the hollowing-out of the middle (Jaimovich &amp; Siu, 2020).</span>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 15 · PART 2 TAKEAWAY ============ -->
+<section class="slide takeaway" data-section="Part 2 · Takeaway">
+    <header class="topbar"><span>Unemployment in 100 years</span><span class="sec"></span><span class="pg"></span></header>
+    <div class="slide-content">
+        <span class="tk reveal d1">Part 2 takeaway</span>
+        <div class="statement reveal d2">Who loses changes with the industry.<br><span class="r">The race and age gaps don't.</span></div>
+        <div class="tk-strip reveal d3">
+            <div><div class="y">1930s</div><div class="w">Factory men</div></div>
+            <div><div class="y">1970s</div><div class="w">Young people &amp; women</div></div>
+            <div><div class="y">1980s · 2008</div><div class="w">Blue-collar men</div></div>
+            <div><div class="y">2020</div><div class="w">Women</div></div>
+        </div>
+        <p class="reveal d4"><b style="color:#fff">The constant:</b> Black unemployment has stayed about <b style="color:var(--accent)">double</b> white unemployment since the 1950s, and young workers remain the most likely to be unemployed.</p>
+    </div>
+</section>
+
+<!-- ======================= PART 3 ======================= -->
+
+<!-- ============ 16 · GOVERNMENT TOOLKIT ============ -->
+<section class="slide" data-section="Part 3 · How">
+    <header class="topbar"><span>Unemployment in 100 years</span><span class="sec"></span><span class="pg"></span></header>
+    <div class="slide-content">
+        <div class="reveal d1"><div class="kicker">Part 03 · Government response</div><h2>From a local problem to a <span class="r">federal responsibility</span></h2></div>
+        <div class="tools">
+            <div class="before reveal d2"><span class="lab">Before the 1930s</span><p class="small">Unemployment was an <b>individual and local</b> responsibility: family, charity, towns</p></div>
+            <span class="arr reveal d2">→</span>
+            <div class="tool reveal d3"><span class="glyph jobs"></span><span class="ttl">Create jobs</span><p class="small">Government hires people directly</p></div>
+            <div class="tool reveal d4"><span class="glyph income"></span><span class="ttl">Support income</span><p class="small">Unemployment insurance pays people while they search</p></div>
+            <div class="tool reveal d5"><span class="glyph retrain"></span><span class="ttl">Retrain workers</span><p class="small">Skills for the industries that are hiring</p></div>
+        </div>
+        <p class="reveal d6 muted">Over the century the federal role kept growing. Watch these markers on the next slides: <b style="color:var(--ink)">the mix of tools shifts as the problem changes.</b></p>
+    </div>
+</section>
+
+<!-- ============ 17 · 1930s–40s — proportional squares ============ -->
+<section class="slide" data-section="Part 3 · How">
+    <header class="topbar"><span>Unemployment in 100 years</span><span class="sec"></span><span class="pg"></span></header>
+    <div class="slide-content">
+        <div class="reveal d1"><div class="era"><span class="yrs">1930s–1940s</span><span class="kicker">The New Deal</span></div><h2>The Depression overwhelmed charity, <span class="r">so government became the employer</span></h2></div>
+        <div class="cols c2" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end">
+            <div class="reveal d2">
+                <div class="lab" style="margin-bottom:.6rem"><span class="tag jobs">Create jobs</span> &nbsp;People employed over each program's lifetime</div>
+                <div class="squares">
+                    <div class="sq ccc"><span class="big">~3M</span><span class="small">CCC (1933), men</span></div>
+                    <div class="sq wpa"><span class="big">~8.5M</span><span class="small">WPA (1935)</span></div>
+                </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:var(--gap)">
+                <div class="card-s reveal d3">
+                    <span class="tag income">Support income</span>
+                    <div class="lab">1935 · Social Security Act</div>
+                    <p class="small">Created the federal-state <b>unemployment insurance</b> system</p>
+                    <p class="small r"><b>But agricultural and domestic workers were largely excluded</b></p>
+                </div>
+                <div class="card-s reveal d4">
+                    <div class="lab">1946 · Employment Act</div>
+                    <p class="small">Promoting employment became a <b>permanent federal responsibility</b></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 18 · 1950s–70s — timeline ============ -->
+<section class="slide" data-section="Part 3 · How">
+    <header class="topbar"><span>Unemployment in 100 years</span><span class="sec"></span><span class="pg"></span></header>
+    <div class="slide-content">
+        <div class="reveal d1"><div class="era"><span class="yrs">1950s–1970s</span></div><h2>Machines displaced workers, <span class="r">so policy turned to retraining</span></h2></div>
+        <div class="tl">
+            <div class="ev reveal d2"><span class="yr">1962</span><span class="dot"></span><span class="name">Manpower Development &amp; Training Act</span><span class="desc">Retrained displaced workers</span><span class="tag retrain">Retrain</span></div>
+            <div class="ev reveal d3"><span class="yr">1964</span><span class="dot"></span><span class="name">Job Corps</span><span class="desc">Vocational training for disadvantaged youth</span><span class="tag retrain">Retrain</span></div>
+            <div class="ev reveal d4"><span class="yr">1970</span><span class="dot"></span><span class="name">Extended Benefits</span><span class="desc">UI automatically extended when unemployment crosses set triggers</span><span class="tag income">Income</span></div>
+            <div class="ev reveal d5"><span class="yr">1973</span><span class="dot"></span><span class="name">CETA</span><span class="desc">Public employment plus job training</span><span class="tag jobs">Jobs</span><span class="tag retrain">Retrain</span></div>
+            <div class="ev reveal d6"><span class="yr">1977</span><span class="dot"></span><span class="name">Fed's dual mandate</span><span class="desc">Maximum employment and price stability</span><span class="tag macro">Monetary policy</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 19 · 1980s–2000s — shift + 26→99 weeks ============ -->
+<section class="slide" data-section="Part 3 · How">
+    <header class="topbar"><span>Unemployment in 100 years</span><span class="sec"></span><span class="pg"></span></header>
+    <div class="slide-content">
+        <div class="reveal d1"><div class="era"><span class="yrs">1980s–2000s</span><span class="kicker">Deindustrialization &amp; globalization</span></div><h2>Public jobs gave way to training, <span class="r">then 2008 stretched the safety net</span></h2></div>
+        <div class="flow reveal d2">
+            <div class="node" style="border-style:dashed"><span class="lab">1973 · CETA</span><span class="small">Public-sector jobs + training</span><span class="tag jobs" style="margin-top:.2rem">Jobs</span></div><span class="arr">→</span>
+            <div class="node"><span class="lab">1982 · JTPA</span><span class="small">Replaces CETA: training for <b>private-sector</b> jobs</span><span class="tag retrain" style="margin-top:.2rem">Retrain</span></div><span class="arr">→</span>
+            <div class="node"><span class="lab">1998 · WIA</span><span class="small">Nationwide one-stop career centers</span><span class="tag retrain" style="margin-top:.2rem">Retrain</span></div>
+        </div>
+        <div class="cols c2" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center">
+            <div class="reveal d3">
+                <div class="lab rule-top" style="margin-bottom:clamp(.5rem,1.6vh,1rem)">2008 Great Recession · max weeks of unemployment benefits &nbsp;<span class="tag income">Income</span></div>
+                <div class="hbars" style="--labw:6.5rem">
+                    <div class="hb"><span class="lab">Typical</span><span class="track"><i style="--v:20%"><em>26 weeks</em></i></span></div>
+                    <div class="hb"><span class="lab">Some states</span><span class="track"><i class="hot" style="--v:76%"><em>99 weeks</em></i></span></div>
+                </div>
+            </div>
+            <div class="card-s reveal d4"><div class="lab">2009 · Recovery Act (ARRA)</div><p class="small">Infrastructure investment and economic stimulus</p><span class="tag jobs">Jobs</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ 20 · 2020–present — CARES toolkit ============ -->
+<section class="slide" data-section="Part 3 · How">
+    <header class="topbar"><span>Unemployment in 100 years</span><span class="sec"></span><span class="pg"></span></header>
+    <div class="slide-content">
+        <div class="reveal d1"><div class="era"><span class="yrs">2020–present</span><span class="kicker">COVID</span></div><h2>COVID exposed <span class="r">who unemployment insurance left out</span></h2></div>
+        <div class="cols c4">
+            <div class="card-s hot reveal d2"><span class="lab">PUA</span><span class="big" style="font-size:clamp(1.1rem,min(2.3vw,4vh),2.3rem)">Gig &amp; self-employed</span><p class="small">Eligibility expanded to gig workers, contractors, and the self-employed</p><span class="tag income">Income</span></div>
+            <div class="card-s reveal d3"><span class="lab">FPUC</span><span class="big">+$600</span><p class="small">extra per week in benefits, initially</p><span class="tag income">Income</span></div>
+            <div class="card-s reveal d4"><span class="lab">PEUC</span><span class="big">+13 wks</span><p class="small">of additional benefits, initially</p><span class="tag income">Income</span></div>
+            <div class="card-s reveal d5"><span class="lab">PPP</span><span class="big">~$800B</span><p class="small">in loans so businesses kept workers instead of laying them off</p><span class="tag prevent">Prevent layoffs</span></div>
+        </div>
+        <p class="src reveal d5" style="margin-top:-.4rem">PUA, FPUC, PEUC: CARES Act (2020)</p>
+        <div class="band hot reveal d6"><span class="big">2021</span><span class="small" style="font-size:var(--t-body)">Pandemic programs expired, leaving many nontraditional workers <b>outside regular UI coverage</b> again.</span></div>
+    </div>
+</section>
+
+<!-- ============ 21 · PART 3 TAKEAWAY — evolution chain ============ -->
+<section class="slide takeaway" data-section="Part 3 · Takeaway">
+    <header class="topbar"><span>Unemployment in 100 years</span><span class="sec"></span><span class="pg"></span></header>
+    <div class="slide-content">
+        <span class="tk reveal d1">Part 3 takeaway</span>
+        <div class="statement reveal d2">Policy adapted as unemployment changed.<br><span class="r">Gaps in protection remain.</span></div>
+        <div class="evo reveal d3">
+            <div><span class="lab">Create jobs</span><span class="small">1930s: WPA, CCC</span></div><span class="arr">→</span>
+            <div><span class="lab">Support income</span><span class="small">UI since 1935, extended in crises</span></div><span class="arr">→</span>
+            <div><span class="lab">Retrain workers</span><span class="small">1960s–2000s: MDTA to WIA</span></div><span class="arr">→</span>
+            <div class="on"><span class="lab">Prevent job losses</span><span class="small">2020: PPP</span></div>
+        </div>
+        <p class="reveal d4">The government shifted from hiring people directly to supporting income, retraining displaced workers, and preventing layoffs, following changes in which industries and workers were hit.</p>
+    </div>
+</section>
+
+</main>
+
+<script>
+/* ===========================================
+   TITLE CHART DATA — U.S. annual unemployment rate (%)
+   Approximate: Lebergott estimates pre-1948, BLS after. Edit here.
+   =========================================== */
+const CENTURY = [
+    [1929,3.2],[1930,8.7],[1931,15.9],[1932,23.6],[1933,24.9],[1934,21.7],[1935,20.1],[1936,16.9],[1937,14.3],[1938,19.0],[1939,17.2],
+    [1940,14.6],[1941,9.9],[1942,4.7],[1943,1.9],[1944,1.2],[1945,1.9],[1946,3.9],[1947,3.9],[1948,3.8],[1949,5.9],
+    [1950,5.3],[1952,3.0],[1954,5.5],[1956,4.1],[1958,6.8],[1960,5.5],[1961,6.7],[1963,5.7],[1966,3.8],[1969,3.5],
+    [1971,5.9],[1973,4.9],[1975,8.5],[1977,7.1],[1979,5.8],[1980,7.1],[1982,9.7],[1983,9.6],[1985,7.2],[1987,6.2],[1989,5.3],
+    [1992,7.5],[1995,5.6],[1997,4.9],[2000,4.0],[2003,6.0],[2006,4.6],[2007,4.6],[2009,9.3],[2010,9.6],[2012,8.1],[2015,5.3],
+    [2019,3.7],[2020,8.1],[2021,5.4],[2022,3.6],[2023,3.6],[2024,4.0],[2025,4.2]
+];
+const PEAKS = { 1933: 'Great Depression', 1944: 'WWII', 1982: 'Volcker', 2010: 'Great Recession', 2020: 'COVID' };
+
+const SVGNS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text) {
+    const n = document.createElementNS(SVGNS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (text != null) n.textContent = text;
+    return n;
+}
+function renderCentury() {
+    const host = document.getElementById('century');
+    host.innerHTML = ''; // clear so exported copies don't duplicate
+    const W = 1000, H = 260, L = 30, R = 10, T = 34, B = 22, yMax = 26;
+    const x0 = 1929, x1 = 2025;
+    const sx = x => L + (x - x0) / (x1 - x0) * (W - L - R);
+    const sy = y => T + (1 - y / yMax) * (H - T - B);
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'U.S. unemployment rate 1929 to 2025' });
+    [0, 10, 20].forEach(v => {
+        svg.appendChild(el('line', { x1: L, x2: W - R, y1: sy(v), y2: sy(v), stroke: v ? 'rgba(0,0,0,.08)' : 'transparent' }));
+        svg.appendChild(el('text', { x: L - 6, y: sy(v) + 4, 'text-anchor': 'end', 'font-size': 12 }, v + '%'));
+    });
+    [1930, 1950, 1970, 1990, 2010].forEach(y => svg.appendChild(el('text', { x: sx(y), y: H - 4, 'text-anchor': 'middle', 'font-size': 12 }, y)));
+    const d = CENTURY.map((p, i) => (i ? 'L' : 'M') + sx(p[0]).toFixed(1) + ',' + sy(p[1]).toFixed(1)).join(' ');
+    svg.appendChild(el('path', { d: d + ` L${sx(x1)},${sy(0)} L${sx(x0)},${sy(0)} Z`, fill: 'rgba(255,51,0,.08)' }));
+    const path = el('path', { d, class: 'ln' });
+    svg.appendChild(path);
+    CENTURY.filter(p => PEAKS[p[0]]).forEach(p => {
+        const cx = sx(p[0]), cy = sy(p[1]);
+        svg.appendChild(el('circle', { cx, cy, r: 4.5, fill: '#0b0b0b' }));
+        const below = p[0] === 1944;
+        const endA = p[0] === 2020 || p[0] === 2010;
+        svg.appendChild(el('text', { x: cx + (p[0] === 2020 ? -8 : p[0] === 2010 ? -10 : 0), y: below ? cy + 22 : cy - 10, 'text-anchor': endA ? 'end' : 'middle', 'font-size': 13, class: 'pk' }, `${PEAKS[p[0]]} · ${p[1]}%`));
+    });
+    host.appendChild(svg);
+    const len = path.getTotalLength();
+    path.style.strokeDasharray = len;
+    path.style.strokeDashoffset = len;
+    path.style.transition = 'stroke-dashoffset 2.4s cubic-bezier(.16,1,.3,1) .3s';
+}
+
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   =========================================== */
+class SlidePresentation {
+    constructor() {
+        this.slides = Array.from(document.querySelectorAll('.slide'));
+        this.current = 0;
+        this.progress = document.querySelector('.progress-bar');
+        this.dots = document.querySelector('.nav-dots');
+        this.fillChrome();
+        this.setupNavDots();
+        this.setupObserver();
+        this.setupKeyboard();
+        const n = parseInt(location.hash.slice(1), 10);
+        if (n > 1) this.slides[n - 1]?.scrollIntoView();
+    }
+    fillChrome() {
+        const total = String(this.slides.length).padStart(2, '0');
+        this.slides.forEach((s, i) => {
+            const pg = s.querySelector('.topbar .pg');
+            if (pg) pg.textContent = String(i + 1).padStart(2, '0') + ' / ' + total;
+            const sec = s.querySelector('.topbar .sec');
+            if (sec) sec.textContent = s.dataset.section || '';
+        });
+    }
+    setupNavDots() {
+        this.dots.innerHTML = '';
+        this.slides.forEach((s, i) => {
+            const b = document.createElement('button');
+            b.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+            b.addEventListener('click', () => this.goTo(i));
+            this.dots.appendChild(b);
+        });
+    }
+    setupObserver() {
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (!e.isIntersecting) return;
+                e.target.classList.add('visible');
+                e.target.querySelectorAll('.century .ln').forEach(p => p.style.strokeDashoffset = 0);
+                this.current = this.slides.indexOf(e.target);
+                this.updateChrome();
+            });
+        }, { threshold: 0.55 });
+        this.slides.forEach(s => io.observe(s));
+    }
+    updateChrome() {
+        const onDark = this.slides[this.current].classList.contains('takeaway');
+        this.progress.style.width = ((this.current + 1) / this.slides.length * 100) + '%';
+        Array.from(this.dots.children).forEach((d, i) => { d.classList.toggle('active', i === this.current); d.classList.toggle('on-dark', onDark); });
+        history.replaceState(null, '', '#' + (this.current + 1));
+    }
+    goTo(i) {
+        i = Math.max(0, Math.min(this.slides.length - 1, i));
+        this.slides[i].scrollIntoView({ behavior: 'smooth' });
+    }
+    setupKeyboard() {
+        document.addEventListener('keydown', e => {
+            if (e.target.isContentEditable) return;
+            if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); this.goTo(this.current + 1); }
+            else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); this.goTo(this.current - 1); }
+            else if (e.key === 'Home') { e.preventDefault(); this.goTo(0); }
+            else if (e.key === 'End') { e.preventDefault(); this.goTo(this.slides.length - 1); }
+        });
+    }
+}
+
+/* ===========================================
+   INLINE EDITOR — contenteditable + localStorage + export
+   =========================================== */
+class InlineEditor {
+    constructor() {
+        this.isActive = false;
+        this.key = 'unemployment-deck-v2-edits';
+        this.selector = 'main h1, main h2, main p, .kicker, .lab, .big, .huge, .small, .ttl, .chip, .tag, .src, .name, .desc, .yr, .statement, .q3 .w, .y, .w, .stack > span, .hb em, .vb em, .vlabels span';
+        this.toggle = document.getElementById('editToggle');
+        this.banner = document.querySelector('.edit-banner');
+        this.restore();
+    }
+    els() { return Array.from(document.querySelectorAll(this.selector)).filter(e => !e.closest('.century')); }
+    toggleEditMode() {
+        this.isActive = !this.isActive;
+        document.body.classList.toggle('edit-active', this.isActive);
+        this.toggle.classList.toggle('active', this.isActive);
+        this.banner.classList.toggle('active', this.isActive);
+        this.els().forEach(el => this.isActive ? el.setAttribute('contenteditable', 'true') : el.removeAttribute('contenteditable'));
+        if (!this.isActive) this.save();
+    }
+    save() { try { localStorage.setItem(this.key, JSON.stringify(this.els().map(e => e.innerHTML))); } catch (e) {} }
+    restore() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(this.key) || 'null');
+            const els = this.els();
+            if (!saved || saved.length !== els.length) return;
+            els.forEach((e, i) => { e.innerHTML = saved[i]; });
+        } catch (e) {}
+    }
+    exportFile() {
+        const editableEls = Array.from(document.querySelectorAll('[contenteditable]'));
+        editableEls.forEach(el => el.removeAttribute('contenteditable'));
+        document.body.classList.remove('edit-active');
+        this.toggle.classList.remove('active', 'show');
+        this.banner.classList.remove('active', 'show');
+        const vis = Array.from(document.querySelectorAll('.slide.visible'));
+        vis.forEach(s => s.classList.remove('visible'));
+        const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        vis.forEach(s => s.classList.add('visible'));
+        document.body.classList.add('edit-active');
+        editableEls.forEach(el => el.setAttribute('contenteditable', 'true'));
+        this.toggle.classList.add('active');
+        this.banner.classList.add('active');
+        const blob = new Blob([html], { type: 'text/html' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'unemployment-presentation-v2.html';
+        a.click();
+        URL.revokeObjectURL(a.href);
+    }
+}
+
+/* ===========================================
+   BOOT
+   =========================================== */
+renderCentury();
+const deck = new SlidePresentation();
+const editor = new InlineEditor();
+const editToggle = document.getElementById('editToggle');
+const hotzone = document.querySelector('.edit-hotzone');
+let hideTimeout = null;
+editToggle.addEventListener('click', () => editor.toggleEditMode());
+hotzone.addEventListener('click', () => editor.toggleEditMode());
+hotzone.addEventListener('mouseenter', () => { clearTimeout(hideTimeout); editToggle.classList.add('show'); });
+hotzone.addEventListener('mouseleave', () => { hideTimeout = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400); });
+editToggle.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
+editToggle.addEventListener('mouseleave', () => { hideTimeout = setTimeout(() => { if (!editor.isActive) editToggle.classList.remove('show'); }, 400); });
+document.addEventListener('keydown', e => {
+    if ((e.key === 'e' || e.key === 'E') && !e.target.isContentEditable && !e.metaKey && !e.ctrlKey) editor.toggleEditMode();
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') { e.preventDefault(); editor.save(); editor.exportFile(); }
+});
+document.addEventListener('input', () => editor.save());
+</script>
+</body>
+</html>
